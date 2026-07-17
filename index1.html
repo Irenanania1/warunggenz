@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Gen Z</title>
+    <style>
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a2a;
+            color: #e0e0ff;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* Neon Aesthetic */
+        .neon-glow {
+            box-shadow: 0 0 10px #857f85, 0 0 20px #00ffff, 0 0 30px #ff00ff;
+            transition: box-shadow 0.3s;
+        }
+        .neon-glow:hover { box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff, 0 0 60px #ff00ff; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: #0a0a2a;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo { font-size: 1.8rem; font-weight: bold; }
+        .nav-links { display: flex; }
+        .nav-links a { margin-left: 1.5rem; font-weight: bold; }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            min-width: 160px;
+            box-shadow: 0 0 20px #00ffff;
+            z-index: 1;
+        }
+        .dropdown-content a {
+            padding: 0.5rem 1rem;
+            display: block;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+        .cart-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main { margin-top: 80px; padding: 2rem 1rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        /* Sections */
+        section { display: none; }
+        section.active { display: block; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('banner.png');
+            background-size: cover;
+            background-position: center;
+            color: #00ffff;
+            text-align: center;
+            padding: 6rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 0 30px #ff00ff;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.5rem; margin-bottom: 2rem; }
+        .btn {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: #0a0a2a;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        /* Sejarah Section */
+        .sejarah {
+            background: rgba(255,0,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        /* Promo Section */
+        .promo-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            margin: 2rem 0;
+            padding-bottom: 1rem;
+        }
+        .promo-banner {
+            min-width: 80%;
+            background: linear-gradient(135deg, #ff9eee, #a0c4ff);
+            color: #0a0a2a;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .promo-card {
+            background: rgba(0,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px #ff00ff;
+            text-align: center;
+        }
+        .promo-card img { height: 200px; object-fit: cover; }
+        .discount { background: #ff006e; color: white; padding: 0.5rem; border-radius: 10px; }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background: rgba(0,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px #ff00ff;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-card img { height: 250px; object-fit: cover; }
+        .price { font-size: 1.3rem; font-weight: bold; color: #ff00ff; }
+
+        /* Kontak */
+        .kontak { text-align: center; }
+        .kontak iframe { width: 100%; height: 300px; border: none; border-radius: 20px; box-shadow: 0 0 20px #ff00ff; }
+        .wa-link { color: #00ff00; font-weight: bold; }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: #0a0a2a;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* === KERANJANG MODAL FULL SCREEN (seperti kode sebelumnya yang kamu suka) === */
+        #cart-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .cart-content {
+            background: #111;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 0 30px #ff00ff, 0 0 60px #00ffff;
+            color: white;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .close-cart {
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #ff00ff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+        th {
+            background: linear-gradient(135deg, #ff00ff, #aa00ff);
+            padding: 1rem;
+            text-align: left;
+            color: white;
+        }
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #444;
+        }
+        .qty-btn {
+            background: #333;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .delete-btn {
+            background: #ff006e;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .total-amount {
+            font-size: 2rem;
+            color: #00ffaa;
+            text-align: right;
+            margin: 2rem 0;
+            text-shadow: 0 0 10px #00ffaa;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #222;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1rem;
+        }
+        .send-wa-btn {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { flex-direction: column; }
+            .dropdown-content { position: static; }
+            .cart-content { padding: 1rem; }
+        }
+
+        /* === MENU KATEGORI - GRID 3 KOLOM seperti contoh === */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.menu-card {
+    position: relative;
+    background: rgba(0,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,0,255,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #ff00ff;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: white;
+}
+
+.best-seller { background: #ff9800; }
+.viral { background: #e91e63; }
+
+.menu-info {
+    padding: 1rem;
+    text-align: center;
+}
+
+.menu-info h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.menu-info .price {
+    color: #4caf50;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+.add-to-cart-btn {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background: #e64a19;
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Warung Gen Z 🔥</div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <div class="dropdown">
+                    <a href="#">Menu</a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="showSection('makanan')">Makanan</a>
+                        <a href="#" onclick="showSection('minuman')">Minuman</a>
+                        <a href="#" onclick="showSection('desert')">Desert</a>
+                    </div>
+                </div>
+                
+                <a href="#" onclick="showSection('kontak')">Kontak</a>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">🛒</div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Home -->
+        <section id="home" class="active">
+            <div class="hero neon-glow">
+                <h1>Makan Enak Harga Pelajar! ✨</h1>
+                <p>warung kekinian paling hits  — rasa bintang 5, harga mahasiswa</p>
+                
+            </div>
+
+            <!-- Sejarah -->
+            <div class="sejarah neon-glow">
+                <h2>Sejarah Warung Gen Z</h2>
+                <p>Warung Gen Z didirikan tahun 2023 oleh mahasiswa yang pengen makan enak tanpa bikin dompet nangis. Dari teras kosan, sekarang sudah punya tempat sendiri dengan vibe neon aesthetic yang Instagramable banget!🚀</p>
+            </div>
+
+            <!-- Promo di Home -->
+            <h2 style="text-align:center; margin:2rem 0;">Promo Special🔥</h2>
+            <div class="promo-slider">
+                <div class="promo-banner neon-glow">
+                    <h3>JUMAT KENYANG!</h3>
+                    <p>Beli 2 makanan → Gratis 1 minuman!</p>
+                    
+                </div>
+                <div class="promo-banner neon-glow">
+                    <h3>BELANJA 100K</h3>
+                    <p>Gratis 1 Cromboloni Nutella!</p>
+                   
+                </div>
+            </div>
+
+            <!-- Featured Products -->
+            <h2 style="text-align:center; margin:3rem 0;">Produk Populer</h2>
+            <div class="products-grid">
+                <div class="product-card neon-glow">
+                    <img src="chikensteak.jpg" alt="Chiken Steak">
+                    <div style="padding:1rem;">
+                        <h3>Chiken Steak</h3>
+                        <p class="price">Rp25.000</p>
+                        <a href="#" class="btn" onclick="addToCart('Chiken Steak', 25000)">Tambah ke Keranjang</a>
+                    </div>
+                </div>
+                <div class="product-card neon-glow">
+                    <img src="ramen.jpg" alt="Ramen">
+                    <div style="padding:1rem;">
+                        <h3>Ramen</h3>
+                        <p class="price">Rp35.000</p>
+                        <a href="#" class="btn" onclick="addToCart('Ramen', 35000)">Tambah ke Keranjang</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      <!-- Makanan -->
+<section id="makanan">
+    <h1 style="text-align:center; margin-bottom:2rem;">Menu Makanan 🔥</h1>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="nasgor.jpg" alt="Nasi Goreng Spesial">
+                <span class="label best-seller">Best Seller</span>
+            </div>
+            <div class="menu-info">
+                <h3>Nasi Goreng Spesial</h3>
+                <div class="price">Rp 15.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Nasi Goreng Spesial', 15000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="ayam moza.jpg" alt="Ayam Geprek Mozzarella">
+                <span class="label viral">Viral!</span>
+            </div>
+            <div class="menu-info">
+                <h3>Ayam Geprek Mozzarella</h3>
+                <div class="price">Rp 20.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Ayam Geprek Mozzarella', 20000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="nasi ayam bakar.jpg" alt="Nasi Ayam Bakar">
+            </div>
+            <div class="menu-info">
+                <h3>Nasi Ayam Bakar</h3>
+                <div class="price">Rp 22.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Nasi Ayam Bakar', 22000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="nasi campur.jpg" alt="Nasi Ayam Bakar">
+            </div>
+            <div class="menu-info">
+                <h3>Nasi Campur</h3>
+                <div class="price">Rp 20.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Nasi Campur', 20000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="bakso.jpg" alt="Nasi Ayam Bakar">
+            </div>
+            <div class="menu-info">
+                <h3>Bakso</h3>
+                <div class="price">Rp 12.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Bakso', 12000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="mie ayam.jpg" alt="Nasi Ayam Bakar">
+            </div>
+            <div class="menu-info">
+                <h3>Mie Ayam</h3>
+                <div class="price">Rp 10.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Mie Ayam', 10000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="sate.jpg" alt="Nasi Ayam Bakar">
+            </div>
+            <div class="menu-info">
+                <h3>Sate</h3>
+                <div class="price">Rp 15.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Sate', 15000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="seblak.jpg" alt="Nasi Ayam Bakar">
+            </div>
+            <div class="menu-info">
+                <h3>Seblak</h3>
+                <div class="price">Rp 15.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Seblak', 15000)">+ Keranjang</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Minuman -->
+<section id="minuman">
+    <h1 style="text-align:center; margin-bottom:2rem;">Menu Minuman 🧋</h1>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="esteh.jpg" alt="Es Teh Manis">
+            </div>
+            <div class="menu-info">
+                <h3>Es Teh Manis</h3>
+                <div class="price">Rp 5.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Es Teh Manis', 5000)">+ Keranjang</button>
+            </div>
+        </div>
+
+         <div class="menu-card">
+            <div style="position:relative;">
+                <img src="es jeruk.jpg" alt="Es Jeruk">
+            </div>
+            <div class="menu-info">
+                <h3>Es Jeruk</h3>
+                <div class="price">Rp 7.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Es jeruk', 7000)">+ Keranjang</button>
+            </div>
+        </div>
+
+         <div class="menu-card">
+            <div style="position:relative;">
+                <img src="esmacha.jpg" alt="Es Macha">
+            </div>
+            <div class="menu-info">
+                <h3>Es Macha</h3>
+                <div class="price">Rp 8.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Es Macha', 8000)">+ Keranjang</button>
+            </div>
+        </div>
+
+         <div class="menu-card">
+            <div style="position:relative;">
+                <img src="esteler.jpg" alt="Es Teler">
+            </div>
+            <div class="menu-info">
+                <h3>Es Teler</h3>
+                <div class="price">Rp 10.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Es Teler', 10000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="kopi susu.jpg" alt="Kopi Susu">
+            </div>
+            <div class="menu-info">
+                <h3>Kopi Susu</h3>
+                <div class="price">Rp 12.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Kopi Susu', 12000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        
+          <div class="menu-card">
+            <div style="position:relative;">
+                <img src="lemonade.jpg" alt="lemonade">
+            </div>
+            <div class="menu-info">
+                <h3>Lemonade</h3>
+                <div class="price">Rp 8.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Lemonade', 8000)">+ Keranjang</button>
+            </div>
+        </div>
+       
+    </div>
+</section>
+
+<!-- Desert -->
+<section id="desert">
+    <h1 style="text-align:center; margin-bottom:2rem;">Menu Dessert 🍰</h1>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="sushi.jpg" alt="Sushi">
+            </div>
+            <div class="menu-info">
+                <h3>Sushi</h3>
+                <div class="price">Rp 35.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Sushi', 35000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="cromboloni.jpg" alt="Cromboloni">
+            </div>
+            <div class="menu-info">
+                <h3>Cromboloni</h3>
+                <div class="price">Rp 20.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Cromboloni', 20000)">+ Keranjang</button>
+            </div>
+        </div>
+
+         <div class="menu-card">
+            <div style="position:relative;">
+                <img src="crepes nutela.jpg" alt="Crepes Nutella">
+            </div>
+            <div class="menu-info">
+                <h3>Crepes Nutella</h3>
+                <div class="price">Rp 10.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Crepes Nutella', 10000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="croissant coklat.jpg" alt="Croissant Coklat">
+            </div>
+            <div class="menu-info">
+                <h3>Croissant Coklat</h3>
+                <div class="price">Rp 15.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Croissant Coklat', 15000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="mille crepe.jpg" alt="Mille Crepe">
+            </div>
+            <div class="menu-info">
+                <h3>Mille Crepe</h3>
+                <div class="price">Rp 15.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Mille Crepe', 15000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="donat mix.jpg" alt="Donat Mix">
+            </div>
+            <div class="menu-info">
+                <h3>Donat Mix</h3>
+                <div class="price">Rp 25.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Donat Mix', 25000)">+ Keranjang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div style="position:relative;">
+                <img src="martabak.jpg" alt="Martabak Coklat Keju">
+            </div>
+            <div class="menu-info">
+                <h3>Martabak Coklat Keju</h3>
+                <div class="price">Rp 25.000</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Martabak Coklat Keju', 25000)">+ Keranjang</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+      
+
+        <!-- Kontak -->
+        <section id="kontak" class="kontak">
+            <h1 style="text-align:center; margin-bottom:2rem;">Hubungi Kami 📍</h1>
+            <p>Alamat: Jl. Yusuf Nasri, Jambi, Indonesia</p>
+            <p>Nomor HP: <a href="https://wa.me/6283171528629" class="wa-link">083171528629 (Klik untuk WA)</a></p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.307!2d106.827153!3d-6.175392!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e2b0000001%3A0x2e69f3e2b0000001!2sJakarta!5e0!3m2!1sen!2sid!4v1704950000000!5m2!1sen!2sid" allowfullscreen="" loading="lazy"></iframe>
+        </section>
+
+    </main>
+
+    <!-- KERANJANG MODAL FULL SCREEN (hanya bagian ini yang diganti sesuai permintaan) -->
+    <div id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h1>Keranjang Belanja 🛒</h1>
+                <span class="close-cart" onclick="toggleCart()">X</span>
+            </div>
+
+            <table id="cart-table">
+                <thead>
+                    <tr>
+                        <th>Menu</th>
+                        <th>Harga</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Item ditambahkan oleh JavaScript -->
+                </tbody>
+            </table>
+
+            <div class="total-amount" id="cart-total">Total: Rp 0</div>
+
+            <h2 style="margin-top:2rem;">Data Pelanggan</h2>
+            <div class="form-group">
+                <input type="text" id="nama" placeholder="Nama Lengkap" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="wa" placeholder="No. WhatsApp (contoh: 08123456789)" required>
+            </div>
+            <div class="form-group">
+                <textarea id="alamat" placeholder="Alamat / Catatan (opsional)" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <select id="pembayaran" required>
+                    <option value="" disabled selected>Pilih Metode Pembayaran</option>
+                    <option>DANA - 0831-7255-3280</option>
+                    <option>GoPay - 0831-7255-3280</option>
+                    <option>OVO - 0831-7255-3280</option>
+                    <option>COD (Bayar di Tempat)</option>
+                </select>
+            </div>
+
+            <a href="#" class="btn send-wa-btn" onclick="sendOrder()">Kirim Pesanan via WhatsApp</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Warung Gen Z. All rights reserved. Follow kami di IG & TikTok!</p>
+    </footer>
+
+    <script>
+        // Ganti seluruh bagian <script> lama dengan yang ini
+
+
+    let cart = [];
+    let orderHistory = []; // menyimpan pesanan yang sudah dikirim
+
+    function showSection(id) {
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('cart-modal').style.display = 'none';
+    }
+
+    function toggleCart() {
+        const modal = document.getElementById('cart-modal');
+        if (modal.style.display === 'block') {
+            modal.style.display = 'none';
+        } else {
+            modal.style.display = 'block';
+            updateCartDisplay();
+        }
+    }
+
+    function addToCart(name, price) {
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ name, price, qty: 1 });
+        }
+        alert(name + " ditambahkan ke keranjang!");
+        updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+        const tbody = document.querySelector('#cart-table tbody');
+        tbody.innerHTML = '';
+
+        let total = 0;
+
+        // Tampilkan cart saat ini (yang belum dikirim)
+        cart.forEach((item, index) => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td>Rp ${item.price.toLocaleString()}</td>
+                <td>
+                    <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                    ${item.qty}
+                    <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                </td>
+                <td>Rp ${subtotal.toLocaleString()}</td>
+                <td><button class="delete-btn" onclick="removeItem(${index})">Hapus</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Jika keranjang kosong setelah kirim pesanan
+        if (cart.length === 0 && orderHistory.length > 0) {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td colspan="5" style="text-align:center; color:#00ffaa; padding:2rem;">
+                    ✓ Pesanan telah dikirim!<br>
+                    Terima kasih sudah berbelanja di Warung Gen Z 🥳<br>
+                    <small>(Silakan buat pesanan baru)</small>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        document.getElementById('cart-total').innerText = 'Total: Rp ' + total.toLocaleString();
+    }
+
+    function changeQty(index, change) {
+        cart[index].qty += change;
+        if (cart[index].qty < 1) cart[index].qty = 1;
+        updateCartDisplay();
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        updateCartDisplay();
+    }
+
+    function sendOrder() {
+        const nama = document.getElementById('nama').value.trim();
+        const wa = document.getElementById('wa').value.trim();
+        const alamat = document.getElementById('alamat').value.trim();
+        const pembayaran = document.getElementById('pembayaran').value;
+
+        if (!nama || !wa || !pembayaran) {
+            alert("Harap isi Nama, No. WhatsApp, dan Metode Pembayaran!");
+            return;
+        }
+
+        // Simpan pesanan ke history sebelum dikosongkan
+        const currentOrder = {
+            timestamp: new Date().toLocaleString('id-ID'),
+            customer: nama,
+            items: [...cart], // copy array
+            total: cart.reduce((sum, item) => sum + item.price * item.qty, 0)
+        };
+        orderHistory.push(currentOrder);
+
+        let message = `*PESANAN DARI WARUNG GEN Z*%0A%0A`;
+        message += `*Nama:* ${nama}%0A`;
+        message += `*No. WA:* ${wa}%0A`;
+        if (alamat) message += `*Alamat/Catatan:* ${alamat}%0A`;
+        message += `*Pembayaran:* ${pembayaran}%0A%0A`;
+        message += `*Detail Pesanan:*%0A`;
+
+        let total = 0;
+        cart.forEach(item => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
+            message += `- ${item.name} x${item.qty} = Rp ${subtotal.toLocaleString()}%0A`;
+        });
+
+        message += `%0A*Total: Rp ${total.toLocaleString()}*`;
+
+        const waLink = `https://wa.me/6283171528629?text=${message}`;
+        window.open(waLink, '_blank');
+
+        // Kosongkan keranjang setelah kirim
+        cart = [];
+        
+        // Reset form
+        document.getElementById('nama').value = '';
+        document.getElementById('wa').value = '';
+        document.getElementById('alamat').value = '';
+        document.getElementById('pembayaran').value = '';
+
+        // Update tampilan keranjang (akan menunjukkan pesan "sudah dikirim")
+        updateCartDisplay();
+
+        alert("Pesanan berhasil dikirim! Terima kasih sudah berbelanja~ ✨");
+    }
+</script>
+    
+</body>
+</html>
